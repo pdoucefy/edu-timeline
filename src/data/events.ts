@@ -586,6 +586,496 @@ export const EVENTS: Event[] = [
     year: 1963,
   },
   // Sec 3
+  // Chapter 1 easy
+  {
+    id: 113,
+    name: "Traversée du détroit de Béring par les premiers habitants de l'Amérique",
+    year: -4000,
+  },
+  {
+    id: 114,
+    name: '"Découverte" de l\'Amérique par Christophe Colomb',
+    year: 1492,
+  },
+  {
+    id: 115,
+    name: 'Pêcheurs et baleiniers près de Terre-Neuve',
+    year: 1500,
+  },
+  {
+    id: 116,
+    name: '1 er voyage de Jacques Cartier',
+    year: 1534,
+  },
+  {
+    id: 117,
+    name: 'Tenative de colonisation à Tadoussac',
+    year: 1600,
+  },
+  {
+    id: 118,
+    name: "Grande tabagie - début de l'alliance franco-autochtone",
+    year: 1603,
+  },
+  // Chapter 1 hard
+  {
+    id: 119,
+    name: 'Arrivée des vikings en Amérique',
+    year: 1000,
+  },
+  {
+    id: 120,
+    name: 'Jean Cabot explore Terre-Neuve',
+    year: 1497,
+  },
+  {
+    id: 121,
+    name: 'Tentative de colonisation Île de Sable',
+    year: 1598,
+  },
+  {
+    id: 122,
+    name: 'Poste de traite à Tadoussac',
+    year: 1600,
+  },
+  {
+    id: 123,
+    name: 'Établissement de Port-Royal',
+    year: 1604,
+  },
+  // Chapter 2 easy
+  {
+    id: 124,
+    name: 'Fondation de Québec',
+    year: 1608,
+  },
+  {
+    id: 125,
+    name: 'Création de la Compagnie des Cents-associés',
+    year: 1627,
+  },
+  {
+    id: 126,
+    name: 'Fondation de Ville-Marie',
+    year: 1642,
+  },
+  {
+    id: 127,
+    name: 'Début du gouvernement royal',
+    year: 1663,
+  },
+  {
+    id: 128,
+    name: 'Début de la guerre de la conquête',
+    year: 1754,
+  },
+  {
+    id: 129,
+    name: "Bataille des plaines d'Abraham",
+    year: 1759,
+  },
+  // Chapter 2 hard
+  {
+    id: 130,
+    name: 'Prise de Québec par les frères Kirk',
+    year: 1629,
+  },
+  {
+    id: 131,
+    name: 'Fondation de Trois-Rivière',
+    year: 1634,
+  },
+  {
+    id: 132,
+    name: 'Destruction de la Huronie',
+    year: 1648,
+  },
+  {
+    id: 133,
+    name: "Traité d'Utrecht",
+    year: 1713,
+  },
+  {
+    id: 134,
+    name: 'Déportation des Acadiens',
+    year: 1755,
+  },
+  // Chapter 3 easy
+  {
+    id: 135,
+    name: 'Début du régime militaire',
+    year: 1760,
+  },
+  {
+    id: 136,
+    name: '1er traité de Paris',
+    year: 1763,
+  },
+  {
+    id: 137,
+    name: 'Révolte de Pontiac',
+    year: 1763,
+  },
+  {
+    id: 138,
+    name: 'Proclamation royale',
+    year: 1763,
+  },
+  {
+    id: 139,
+    name: 'Acte de Québec',
+    year: 1774,
+  },
+  {
+    id: 140,
+    name: '2ème traité de Paris',
+    year: 1783,
+  },
+  // Chapter 3 hard
+  {
+    id: 141,
+    name: 'Capitulation de Montréal',
+    year: 1760,
+  },
+  {
+    id: 142,
+    name: 'Carleton remplace Murray comme gouverneur',
+    year: 1766,
+  },
+  {
+    id: 143,
+    name: 'Boston Tea party',
+    year: 1773,
+  },
+  {
+    id: 144,
+    name: 'Lois intolérables',
+    year: 1774,
+  },
+  {
+    id: 145,
+    name: 'Siège de Québec par les révolutionnaires américains',
+    year: 1775,
+  },
+  // Chapter 4 easy
+  {
+    id: 146,
+    name: 'Acte constitutionnel',
+    year: 1791,
+  },
+  {
+    id: 147,
+    name: 'Création du Parti patriote',
+    year: 1826,
+  },
+  {
+    id: 148,
+    name: '92 résolutions patriotes',
+    year: 1834,
+  },
+  {
+    id: 149,
+    name: '10 résolutions Russell',
+    year: 1837,
+  },
+  {
+    id: 150,
+    name: 'Révolte des patriotes',
+    year: 1837,
+  },
+  {
+    id: 151,
+    name: 'Rapport Durham',
+    year: 1837,
+  },
+  // Chapter 4 hard
+  {
+    id: 152,
+    name: 'Querelle des prisons',
+    year: 1805,
+  },
+  {
+    id: 153,
+    name: 'Blocus de Napoléon',
+    year: 1806,
+  },
+  {
+    id: 154,
+    name: "Déclaration d'indépendance du Bas-Canada",
+    year: 1838,
+  },
+  {
+    id: 155,
+    name: "Acte d'Union",
+    year: 1840,
+  },
   // Sec 4
-  // Sec 5
+  // Chapter 1 easy
+  {
+    id: 156,
+    name: 'Rébellions des patriotes',
+    year: 1837,
+  },
+  {
+    id: 157,
+    name: 'Rapport Durham',
+    year: 1839,
+  },
+  {
+    id: 158,
+    name: "Acte d'Union",
+    year: 1840,
+  },
+  {
+    id: 159,
+    name: 'Octroi de la responsabilité ministérielle',
+    year: 1848,
+  },
+  {
+    id: 160,
+    name: 'Conférences de Charlottetown et Québec',
+    year: 1864,
+  },
+  {
+    id: 161,
+    name: "Acte de l'Amérique du Nord britannique",
+    year: 1867,
+  },
+  {
+    id: 162,
+    name: '1er soulevement Métis',
+    year: 1869,
+  },
+  {
+    id: 163,
+    name: 'Loi sur les Indiens',
+    year: 1876,
+  },
+  // Chapter 1 hard
+  {
+    id: 164,
+    name: 'Adoption du libre-échange par le Royaume-Uni',
+    year: 1846,
+  },
+  {
+    id: 165,
+    name: "1ère phase d'industrialisation",
+    year: 1850,
+  },
+  {
+    id: 166,
+    name: '1ère université francophone',
+    year: 1852,
+  },
+  {
+    id: 167,
+    name: 'Traité de réciprocité',
+    year: 1854,
+  },
+  {
+    id: 168,
+    name: 'Politique nationale',
+    year: 1878,
+  },
+  {
+    id: 169,
+    name: 'Pendaison de Louis Riel',
+    year: 1885,
+  },
+  // Chapter 2 easy
+  {
+    id: 170,
+    name: 'Élection de Wilfrid Laurier et du parti libéral',
+    year: 1896,
+  },
+  {
+    id: 171,
+    name: 'Début de la guerre des Boers',
+    year: 1899,
+  },
+  {
+    id: 172,
+    name: 'Début de la 1ère guerre mondiale',
+    year: 1914,
+  },
+  {
+    id: 173,
+    name: 'Droit de vote des femmes au fédéral',
+    year: 1918,
+  },
+  {
+    id: 174,
+    name: 'Début de la grande dépression',
+    year: 1929,
+  },
+  {
+    id: 175,
+    name: 'Début de la seconde guerre mondiale',
+    year: 1939,
+  },
+  {
+    id: 176,
+    name: 'Droit de vote des femmes au provincial',
+    year: 1940,
+  },
+  // Chapter 2 hard
+  {
+    id: 177,
+    name: "2ème phase d'industrialisation",
+    year: 1896,
+  },
+  {
+    id: 178,
+    name: 'Crise de la conscription',
+    year: 1917,
+  },
+  {
+    id: 179,
+    name: 'Fondation de la confédération des travailleurs catholiques du Canada',
+    year: 1921,
+  },
+  {
+    id: 180,
+    name: "Création de la Saskatchewan et de l'Alberta",
+    year: 1905,
+  },
+  {
+    id: 181,
+    name: 'Statut de Westminster',
+    year: 1931,
+  },
+  {
+    id: 182,
+    name: 'Débarquement de Normandie',
+    year: 1944,
+  },
+  // Chapter 3 easy
+  {
+    id: 183,
+    name: 'Fin de la 2e guerre mondiale',
+    year: 1945,
+  },
+  {
+    id: 184,
+    name: 'Début de la grande noirceur',
+    year: 1944,
+  },
+  {
+    id: 185,
+    name: 'Début de la révolution tranquille',
+    year: 1960,
+  },
+  {
+    id: 186,
+    name: 'Création du Parti québécois',
+    year: 1968,
+  },
+  {
+    id: 187,
+    name: "Crise d'octobre",
+    year: 1970,
+  },
+  {
+    id: 188,
+    name: 'Élection de René Lévesque',
+    year: 1976,
+  },
+  {
+    id: 189,
+    name: 'Adoption de la Loi 101',
+    year: 1977,
+  },
+  // Chapter 3 hard
+  {
+    id: 190,
+    name: 'Droit de vote pour les autochtones au fédéral',
+    year: 1960,
+  },
+  {
+    id: 191,
+    name: 'Reconaissance du statut juridique de la femme mariée',
+    year: 1964,
+  },
+  {
+    id: 192,
+    name: 'Publication du refus global',
+    year: 1948,
+  },
+  {
+    id: 193,
+    name: "Légalisation de l'avortement",
+    year: 1969,
+  },
+  {
+    id: 194,
+    name: 'Convention de la Baie-James',
+    year: 1975,
+  },
+  {
+    id: 195,
+    name: 'Création du conseil sur le statut de la femme',
+    year: 1973,
+  },
+  // Chapter 4 easy
+  {
+    id: 196,
+    name: "1er référendum sur l'indépendance",
+    year: 1980,
+  },
+  {
+    id: 197,
+    name: 'Accord du lac Meech',
+    year: 1987,
+  },
+  {
+    id: 198,
+    name: "Crise d'Oka",
+    year: 1990,
+  },
+  {
+    id: 199,
+    name: "2ème référendum sur l'indépendance",
+    year: 1995,
+  },
+  {
+    id: 200,
+    name: "Mise en place de l'ALENA",
+    year: 1994,
+  },
+  {
+    id: 201,
+    name: 'Commission vérité et réconciliation',
+    year: 2013,
+  },
+  // Chapter 4 hard
+  {
+    id: 202,
+    name: 'Nuit des longs couteaux',
+    year: 1981,
+  },
+  {
+    id: 203,
+    name: 'Rapatriement de la constitution',
+    year: 1982,
+  },
+  {
+    id: 204,
+    name: "Décriminilasation de l'avortement",
+    year: 1988,
+  },
+  {
+    id: 205,
+    name: 'Garderies à 5$',
+    year: 1997,
+  },
+  {
+    id: 206,
+    name: 'Création du Nunavut',
+    year: 1999,
+  },
+  {
+    id: 207,
+    name: 'Élection de la 1ère femme Première Ministre',
+    year: 2012,
+  },
 ];

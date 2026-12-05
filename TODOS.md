@@ -13,4 +13,3 @@
 - add mode/year/chapter/difficulty info in game?
 - update favicon
 - have "multi-select" in selection page?
-- rename "Frise Chrono" to final title (and other branding)

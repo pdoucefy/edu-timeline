@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Frise Chrono",
+    "appName": "Chronologie",
     "appDescription": "Frise chronologique interactive pour apprendre l'histoire",
     "backToHome": "Retour à l'accueil",
     "loading": "Chargement…",
@@ -34,7 +34,7 @@
   },
   "game": {
     "title": "Jouer",
-    "description": "Jeu de frise chronologique — Frise Chrono",
+    "description": "Jeu de frise chronologique — Chronologie",
     "placeEventPrompt": "Placez cet événement sur la frise :",
     "submitAnswer": "Valider",
     "nextEvent": "Événement suivant",

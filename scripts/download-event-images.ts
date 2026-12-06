@@ -513,6 +513,21 @@ const parseArguments = (): {
   return { force };
 };
 
+/**
+ * Downloads event images from French Wikipedia.
+ *
+ * Searches for the most relevant Wikipedia article for each event, retrieves
+ * its lead image, resizes it to 250x175, and saves it as a JPEG in
+ * `public/events/{eventId}.jpg`.
+ *
+ * Existing images are skipped by default.
+ *
+ * Usage:
+ *   yarn run download-event-images [--force]
+ *
+ * Arguments:
+ *   --force  Re-download all images, overwriting existing files.
+ */
 const main = async (): Promise<void> => {
   const { force } = parseArguments();
 

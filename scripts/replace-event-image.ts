@@ -7,11 +7,24 @@ const IMAGE_WIDTH = 250;
 const IMAGE_HEIGHT = 175;
 const IMAGE_QUALITY = 90;
 
+/**
+ * Replaces an event image with an image from a provided URL.
+ *
+ * Downloads the image, resizes it to 250x175, converts it to JPEG, and saves
+ * it in `public/events/{eventId}.jpg`, overwriting the existing image.
+ *
+ * Usage:
+ *   yarn replace-event-image <event-id> <image-url>
+ *
+ * Arguments:
+ *   event-id   ID of the event whose image should be replaced.
+ *   image-url  URL of the replacement image.
+ */
 const main = async (): Promise<void> => {
   const [eventId, imageUrl] = process.argv.slice(2);
 
   if (!eventId || !imageUrl) {
-    console.error('Usage: yarn tsx scripts/replace-event-image.ts <event-id> <image-url>');
+    console.error('Usage: replace-event-image <event-id> <image-url>');
     process.exit(1);
   }
 

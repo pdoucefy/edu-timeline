@@ -13,3 +13,4 @@
 - add mode/year/chapter/difficulty info in game?
 - update favicon
 - have "multi-select" in selection page?
+- For fun mode par cycle (one for sec 1 and 2, and one for sec 3 and 4 in addition to the overall fun mode)

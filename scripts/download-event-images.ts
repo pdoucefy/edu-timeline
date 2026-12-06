@@ -11,8 +11,9 @@ const WIKIPEDIA_API = 'https://fr.wikipedia.org/w/api.php';
 const WIKIPEDIA_BASE_URL = 'https://fr.wikipedia.org/wiki/';
 
 const SEARCH_LIMIT = 5;
-const REQUEST_DELAY_MS = 500;
+const REQUEST_DELAY_MS = 1000;
 const MAX_RETRIES = 3;
+const RETRY_DELAY_MS = 5000;
 
 const IMAGE_WIDTH = 250;
 const IMAGE_HEIGHT = 175;
@@ -200,39 +201,60 @@ const sleep = async (ms: number): Promise<void> => {
 };
 
 /**
- * Make a fetch request with retries.
+ * Make a fetch request with retries and rate-limit handling.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const fetchWithRetry = async (url: URL, options?: any): Promise<Response> => {
   let lastError: unknown;
 
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    let response: Response;
+
     try {
-      const response = await fetch(url, {
+      response = await fetch(url, {
         ...options,
         headers: {
           Accept: 'application/json',
+          'User-Agent': 'EduTimeline/1.0 (https://github.com/pdoucefy/edu-timeline)',
           ...options?.headers,
         },
       });
-
-      if (response.ok) return response;
-
-      // Don't retry most 4xx errors.
-      if (response.status >= 400 && response.status < 500) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
-
-      lastError = new Error(`HTTP ${response.status}: ${response.statusText}`);
     } catch (error) {
       lastError = error;
-    }
 
-    if (attempt < MAX_RETRIES) {
-      const delay = 1000 * attempt;
+      if (attempt === MAX_RETRIES) break;
+
+      const delay = RETRY_DELAY_MS * 2 ** (attempt - 1);
+
       console.log(`    Retry ${attempt}/${MAX_RETRIES} in ${delay}ms...`);
       await sleep(delay);
+      continue;
     }
+
+    if (response.ok) {
+      await sleep(REQUEST_DELAY_MS);
+      return response;
+    }
+
+    // Don't retry other 4xx errors.
+    if (response.status >= 400 && response.status < 500 && response.status !== 429) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+
+    lastError = new Error(`HTTP ${response.status}: ${response.statusText}`);
+
+    if (attempt === MAX_RETRIES) break;
+
+    // Respect Wikipedia's Retry-After header when available.
+    const retryAfter = response.headers.get('Retry-After');
+
+    const delay = retryAfter
+      ? Math.max(0, new Date(retryAfter).getTime() - Date.now()) || Number(retryAfter) * 1000
+      : RETRY_DELAY_MS * 2 ** (attempt - 1);
+
+    console.log(`    Retry ${attempt}/${MAX_RETRIES} in ${delay}ms...`);
+
+    await sleep(delay);
   }
 
   throw lastError instanceof Error ? lastError : new Error('Request failed');
@@ -467,9 +489,16 @@ const processEvent = async (
   force: boolean,
 ): Promise<void> => {
   const id = formatEventId(event.id);
+  const outputPath = path.join(outputDirectory, `${id}.jpg`);
 
   console.log('');
   console.log(`[${id}] ${event.name}`);
+
+  // Skip existing images before making any Wikipedia requests.
+  if (!force && (await fileExists(outputPath))) {
+    console.log(`    ✓ Already exists: ${path.basename(outputPath)}`);
+    return;
+  }
 
   const result = await findWikipediaPage(event);
 
@@ -489,18 +518,10 @@ const processEvent = async (
   }
 
   const imageUrl = page.original.source;
-  const outputPath = path.join(outputDirectory, `${id}.jpg`);
-
-  if (!force && (await fileExists(outputPath))) {
-    console.log(`    ✓ Already exists: ${path.basename(outputPath)}`);
-    return;
-  }
 
   console.log(`    → image: ${imageUrl}`);
   await downloadImage(imageUrl, outputPath);
   console.log(`    ✓ downloaded: ${outputPath}`);
-
-  await sleep(REQUEST_DELAY_MS);
 };
 
 const parseArguments = (): {

@@ -88,7 +88,7 @@ export const EVENTS: Event[] = [
   {
     id: 17,
     name: "Fin de l'antiquité",
-    year: -27,
+    year: 476,
   },
   // Chapter 2 hard
   {

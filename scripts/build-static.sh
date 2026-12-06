@@ -13,3 +13,11 @@ trap restore_proxy EXIT
 STATIC_EXPORT=true \
 NEXT_PUBLIC_BASE_PATH=/test \
 yarn build
+
+cat > out/.htaccess <<‘EOF’
+RewriteEngine On
+
+RewriteRule ^$ https://coopcvm.com/test/fr/ [R=302,L]
+EOF
+
+echo “Generated out/.htaccess”
